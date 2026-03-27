@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESE4 Automotores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{--white:#fff;--offwhite:#f7f7f7;--light:#ebebeb;--silver:#b5b5b5;--sdark:#777;--mid:#555;--dark:#1e1e1e;--black:#111;--red:#ed3237;--redd:#d42a2f;--redl:#f04e53;--redg:rgba(237,50,55,.1);--f:'Manrope',system-ui,sans-serif;--r:14px}
+html{scroll-behavior:auto}body{font-family:var(--f);background:var(--white);color:var(--mid);-webkit-font-smoothing:antialiased;overflow-x:hidden}img{max-width:100%;display:block}a{text-decoration:none}.ctn{max-width:1280px;margin:0 auto;padding:0 48px}
+.lbl{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:12px;margin-bottom:16px}.lbl::before{content:'';width:28px;height:2px;background:var(--red);border-radius:2px}
+.ld{text-align:center;padding:60px;color:var(--silver);font-size:14px;font-weight:600}
+
+/* NAV - 10% lighter */
+header{position:fixed;top:0;left:0;right:0;z-index:9999;padding:16px 48px}
+.nav{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-radius:var(--r);background:rgba(30,30,30,.35);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.1);box-shadow:0 4px 30px rgba(0,0,0,.08);transition:background .3s;overflow:visible}
+.nav.sc{background:rgba(20,20,20,.7)}
+.nl{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.5px;position:relative;z-index:10;display:flex;align-items:center}.nl b{color:var(--red)}.nl img{height:80px;width:auto;margin:-20px 0 -40px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+.nk{display:flex;align-items:center;gap:24px;list-style:none}.nk a{font-size:14px;font-weight:600;color:rgba(255,255,255,.75);transition:color .2s}.nk a:hover{color:#fff}
+.nb{padding:10px 22px;background:var(--red);color:#fff!important;font-weight:700;font-size:13px;border:0;cursor:pointer;border-radius:8px;transition:all .2s}.nb:hover{background:var(--redd)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center}
+.hbg{position:absolute;inset:0;z-index:0;transition:opacity .5s}.hbg video,.hbg img{width:100%;height:100%;object-fit:cover}
+.hbg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 50%,rgba(0,0,0,.15) 100%)}
+.hc{position:relative;z-index:2;padding:0 80px;max-width:700px}
+.hchip{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:20px;font-size:13px;color:rgba(255,255,255,.8);font-weight:600;margin-bottom:28px}
+.hdot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:bk 2s infinite}@keyframes bk{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:var(--fs-hero,clamp(38px,5.5vw,68px));font-weight:800;line-height:1.06;color:#fff;margin-bottom:24px;letter-spacing:-.03em}.hero h1 em{font-style:normal;color:var(--redl)}
+.hp{font-size:var(--fs-hero-sub,17px);color:rgba(255,255,255,.75);line-height:1.7;max-width:480px;margin-bottom:36px}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.br{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;background:var(--red);color:#fff;font-family:var(--f);font-size:15px;font-weight:700;border:0;cursor:pointer;border-radius:8px;transition:all .2s}.br:hover{background:var(--redd);transform:translateY(-2px);box-shadow:0 6px 24px var(--redg)}
+.bol{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;background:rgba(255,255,255,.1);color:#fff;font-family:var(--f);font-size:15px;font-weight:700;border:1px solid rgba(255,255,255,.2);cursor:pointer;border-radius:8px;transition:all .2s;backdrop-filter:blur(8px)}.bol:hover{background:rgba(255,255,255,.2)}
+.bo{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;background:transparent;color:var(--dark);font-family:var(--f);font-size:15px;font-weight:700;border:2px solid var(--light);cursor:pointer;border-radius:8px;transition:all .2s}.bo:hover{border-color:var(--silver);background:var(--offwhite)}
+
+.hbar{position:absolute;bottom:24px;left:24px;right:24px;display:flex;overflow:hidden;border-radius:var(--r);z-index:3}.hbar::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:0}.hbar::after{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.2);border-radius:var(--r);z-index:0}
+.hs{flex:1;padding:20px;text-align:center;border-right:1px solid rgba(255,255,255,.08);position:relative;z-index:2}.hs:last-child{border:0}.hs strong{font-size:26px;font-weight:800;color:#fff;display:block}.hs strong span{color:var(--redl)}.hs small{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--silver)}
+.hdots{position:absolute;bottom:100px;left:80px;display:flex;gap:8px;z-index:3}.hdi{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s}.hdi.on{background:var(--red);width:28px;border-radius:5px}
+
+/* BRANDS */
+.brs{padding:28px 0;border-bottom:1px solid var(--light);overflow:hidden}.brt{display:flex;gap:56px;animation:sl 22s linear infinite;width:max-content}.brt span{font-size:13px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--silver);white-space:nowrap}@keyframes sl{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.inv{min-height:100vh;display:flex;align-items:center;padding:40px 0}.inv>.ctn{width:100%}.invt{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px}.invh{font-size:clamp(28px,3.5vw,42px);font-weight:800;color:var(--dark);letter-spacing:-.02em}
+.pls{display:flex;gap:8px;flex-wrap:wrap}.pl{padding:8px 18px;font-family:var(--f);font-size:13px;font-weight:600;color:var(--sdark);background:var(--offwhite);border:1px solid var(--light);cursor:pointer;transition:all .2s;border-radius:20px}.pl.on,.pl:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.cg{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,black 3%,black 97%,transparent);mask-image:linear-gradient(to right,transparent,black 3%,black 97%,transparent)}
+.cg-track{display:flex;gap:24px;animation:carScroll 20s linear infinite;width:max-content}.cg:hover .cg-track{animation-play-state:paused}
+.cg .cd{min-width:380px;max-width:380px;flex-shrink:0}
+@keyframes carScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.cg-arrows{display:flex;justify-content:center;gap:16px;margin-top:16px}
+.cg-arr{width:44px;height:44px;background:var(--offwhite);border:1px solid var(--light);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--dark);font-size:22px;cursor:pointer;transition:all .2s;font-weight:400;box-shadow:0 2px 8px rgba(0,0,0,.06)}.cg-arr:hover{background:var(--light);box-shadow:0 4px 12px rgba(0,0,0,.1)}.cg-arr:active{transform:scale(.92)}
+.cd{background:var(--white);border:1px solid var(--light);overflow:hidden;transition:all .3s;cursor:pointer;border-radius:var(--r);display:flex;flex-direction:column}.cd:hover{box-shadow:0 12px 40px rgba(0,0,0,.08);transform:translateY(-4px)}
+.ci2{position:relative;height:210px;overflow:hidden;background:var(--offwhite)}.ci2 img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.cd:hover .ci2 img{transform:scale(1.04)}
+.cbg{position:absolute;top:12px;left:12px;padding:5px 12px;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:6px;background:var(--red)}
+.cb{padding:24px;display:flex;flex-direction:column;flex:1}.cn{font-size:var(--fs-card-title,19px);font-weight:800;color:var(--dark);margin-bottom:12px}
+.csp{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap}.sp{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sdark);font-weight:500}.sp i{width:26px;height:26px;background:var(--offwhite);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.cf{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--light);margin-top:auto}.cp{font-size:var(--fs-card-price,22px);font-weight:800;color:var(--red)}.cl{padding:8px 18px;background:var(--dark);color:#fff;font-size:12px;font-weight:700;border:0;cursor:pointer;border-radius:6px;font-family:var(--f)}.cl:hover{background:var(--red)}
+.ivm{text-align:center;margin-top:40px}.ivm .br{animation:ctaPulse 2s ease-in-out infinite}@keyframes ctaPulse{0%,100%{box-shadow:0 4px 16px var(--redg)}50%{box-shadow:0 4px 28px rgba(237,50,55,.4),0 0 8px rgba(237,50,55,.15)}}
+
+/* SVC */
+.svc{min-height:100vh;padding:80px 0;position:relative;overflow:hidden;display:flex;align-items:center}.svbg{position:absolute;inset:0}.svbg img{width:100%;height:100%;object-fit:cover}.svbg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.4),rgba(10,10,10,.55))}.svc>.ctn{position:relative;z-index:2;width:100%}
+.svh{text-align:center;margin-bottom:48px}.svh .lbl{justify-content:center;color:var(--redl)}.svh .lbl::before{background:var(--redl)}.svt{font-size:clamp(28px,3.5vw,42px);font-weight:800;color:#fff;letter-spacing:-.02em}.svsb{font-size:16px;color:rgba(255,255,255,.75);max-width:460px;margin:14px auto 0;line-height:1.6}
+.svg2{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc2{padding:32px 24px;border-radius:var(--r);background:rgba(20,20,20,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);transition:all .35s;position:relative;overflow:hidden}
+.svc2::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:0;transition:opacity .3s}.svc2:hover{background:rgba(20,20,20,.65);border-color:rgba(196,18,48,.3);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.25)}.svc2:hover::before{opacity:1}
+.svi{width:44px;height:44px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}.svn{font-size:var(--fs-svc-title,16px);font-weight:700;color:#fff;margin-bottom:6px}.svd{font-size:13px;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:14px}
+.svl{font-size:12px;font-weight:700;color:#fff;display:inline-flex;align-items:center;gap:6px;background:var(--red);padding:7px 14px;border-radius:6px;transition:gap .2s;cursor:pointer}.svl:hover{gap:12px;background:var(--redd)}
+
+/* CONSIG - 100vh */
+.csg{position:relative;height:100vh;overflow:hidden;display:flex;align-items:center}.csbg{position:absolute;inset:0}.csbg img{width:100%;height:100%;object-fit:cover}.csbg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(17,17,17,.9),rgba(17,17,17,.5),transparent)}
+.csc{position:relative;z-index:2;padding:80px;max-width:580px}.csc .lbl{color:var(--redl)}.csc .lbl::before{background:var(--redl)}.csc h2{font-size:clamp(28px,3.5vw,42px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:20px;letter-spacing:-.02em}.csc p{font-size:16px;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:32px}
+
+/* ABOUT */
+.abt{min-height:100vh;padding:80px 0 40px;background:var(--offwhite);display:flex;flex-direction:column;justify-content:center}.abg{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.abi{position:relative}.abm{width:100%;height:320px;object-fit:cover;object-position:center;border-radius:var(--r);border:1px solid var(--light)}.abf{position:absolute;bottom:-20px;right:-20px;width:220px;height:160px;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 32px rgba(0,0,0,.1);border-radius:var(--r)}.abtg{position:absolute;top:-14px;left:-14px;background:var(--red);color:#fff;padding:14px;text-align:center;border-radius:var(--r)}.abtg strong{font-size:26px;font-weight:800;display:block;line-height:1}.abtg span{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.abr h2{font-size:clamp(24px,2.8vw,34px);font-weight:800;color:var(--dark);line-height:1.2;margin-bottom:14px;letter-spacing:-.02em}.abr p{font-size:14px;color:var(--sdark);line-height:1.7;margin-bottom:10px}.abfs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.af{display:flex;gap:10px}.afi{width:32px;height:32px;min-width:32px;background:var(--redg);border:1px solid rgba(237,50,55,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--red);font-size:13px;font-weight:800}.aft{font-size:13px;font-weight:700;color:var(--dark)}.afd{font-size:11px;color:var(--sdark);margin-top:1px}
+
+/* TEST */
+.tst-inner{padding:36px 0 40px;margin-top:32px;border-top:1px solid var(--light)}.tsth{text-align:center;margin-bottom:24px}.tstt{font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--dark);letter-spacing:-.02em}
+.tstg{display:flex;overflow:hidden;position:relative;max-width:1280px;margin:0 auto;padding:0 48px;-webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent)}.tstg-track{display:flex;gap:20px;animation:tscroll 30s linear infinite}.tstg:hover .tstg-track{animation-play-state:paused}.tc{background:#ebebeb;border:none;padding:24px;border-radius:var(--r);transition:all .3s;min-width:340px;max-width:340px;flex-shrink:0;box-shadow:none;display:flex;flex-direction:column}.tc:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+@keyframes tscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ta{display:flex;align-items:center;gap:12px;margin-bottom:12px}.tav{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0}.tav img{width:100%;height:100%;object-fit:cover}.tav-ini{width:40px;height:40px;border-radius:50%;background:var(--dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}.ta-info{flex:1}.tn{font-size:14px;font-weight:700;color:var(--dark);line-height:1.3}.tt{font-size:11px;color:var(--sdark)}.tst-stars{color:#f59e0b;font-size:13px;letter-spacing:1px;margin-bottom:8px}.ttx{font-size:13px;color:var(--mid);line-height:1.65;flex:1}.trl{font-size:12px;color:var(--sdark);margin-top:6px;font-weight:600}
+
+/* CTA + FOOTER compressed */
+.cta{padding:80px 0 0;text-align:center}.cta>.ctn{width:100%}.cta h2{font-size:clamp(26px,3.5vw,44px);font-weight:800;color:var(--dark);margin-bottom:12px;letter-spacing:-.02em}.cta h2 em{font-style:normal;color:var(--red)}.cta>p{font-size:15px;color:var(--sdark);max-width:440px;margin:0 auto 28px;line-height:1.6}
+.ctab{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:32px 0 40px}.bwa{background:#25d366!important;border-radius:8px}.bwa:hover{background:#20b858!important}
+.ctai{display:flex;justify-content:center;gap:40px;margin-top:32px;flex-wrap:wrap}.cii{text-align:center}.cil{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--sdark);margin-bottom:3px}.civ{font-size:14px;font-weight:700;color:var(--dark)}
+.map{width:100%;height:350px}.map iframe{width:100%;height:100%;border:0}
+footer{background:var(--dark);color:#fff;padding:40px 0 0}.ftg{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.06)}.ftl{font-size:22px;font-weight:800;margin-bottom:10px}.ftl b{color:var(--red)}.ftd{font-size:15px;color:#d9d9d9;line-height:1.6;margin-bottom:16px}.fts{display:flex;gap:8px}.fts a{width:34px;height:34px;border:1px solid rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--silver);font-size:13px;font-weight:700;transition:all .2s}.fts a:hover{border-color:var(--red);color:var(--redl)}
+.ftc h4{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:12px;text-align:left}.ftc a{display:block;font-size:var(--fs-footer,15px);color:#d9d9d9;margin-bottom:8px;transition:color .2s;font-weight:500;text-align:left}.ftc a:hover{color:var(--redl)}
+.ftb{padding:16px 0;display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.2)}
+
+/* MODAL */
+.mo{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);display:flex;align-items:center;justify-content:center;padding:12px;transition:background .3s ease,backdrop-filter .3s ease;visibility:hidden;pointer-events:none}.mo.on{background:rgba(0,0,0,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);visibility:visible;pointer-events:auto}
+.md{background:#fff;border-radius:var(--r);width:auto;max-width:98vw;position:relative;box-shadow:0 24px 80px rgba(0,0,0,.25);display:grid;grid-template-columns:1fr 520px;overflow:hidden;height:min(94vh,850px);transform:scale(.82);transform-origin:center center;opacity:0;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease}.mo.on .md{transform:scale(.88);opacity:1}
+.mx{position:absolute;top:10px;right:10px;width:32px;height:32px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;z-index:10;color:#fff;font-weight:700}.mx:hover{background:var(--red)}
+.m-left{position:relative;overflow:hidden;background:var(--dark);border-radius:var(--r) 0 0 var(--r);aspect-ratio:1626/1080}
+.mgi{width:100%;height:100%;object-fit:cover;object-position:center;cursor:pointer;display:block}
+.mgz{position:absolute;top:12px;left:12px;padding:5px 10px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700;border-radius:6px;pointer-events:none;z-index:4}
+.mth{position:absolute;bottom:0;left:0;right:0;display:flex;gap:8px;padding:12px 14px;overflow-x:auto;background:linear-gradient(transparent,rgba(0,0,0,.7));z-index:3;cursor:grab;-ms-overflow-style:none;scrollbar-width:none}.mth::-webkit-scrollbar{display:none}.mth.dragging{cursor:grabbing}
+.mt{width:80px;height:56px;object-fit:cover;border-radius:6px;border:2px solid rgba(255,255,255,.35);cursor:pointer;opacity:.75;transition:all .2s;flex-shrink:0;user-select:none;-webkit-user-drag:none}.mt:hover,.mt.on{opacity:1;border-color:#fff;transform:scale(1.05)}
+.m-right{padding:28px;overflow-y:auto;display:flex;flex-direction:column;gap:0}
+.mbg{display:inline-block;padding:4px 12px;color:#fff;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;border-radius:5px;margin-bottom:10px;background:var(--red);align-self:flex-start}
+.mbr{display:none}
+.mnm{font-size:var(--fs-modal-name,23px);font-weight:800;color:var(--dark);letter-spacing:-.02em;margin-bottom:6px}
+.mpr{font-size:var(--fs-modal-price,28px);font-weight:800;color:var(--red);margin-bottom:16px}
+.msp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.ms{background:var(--offwhite);border:1px solid var(--light);border-radius:7px;padding:9px 8px;display:flex;align-items:center;gap:7px}
+.ms-i{width:28px;height:28px;min-width:28px;background:var(--offwhite);border:1px solid var(--light);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.msv{font-size:15px;font-weight:700;color:var(--dark);line-height:1.2}.msl{font-size:10px;color:var(--sdark);text-transform:uppercase;letter-spacing:.5px}
+.mct{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:16px}
+.mct a{justify-content:center;text-align:center;font-size:14px!important;padding:10px 8px!important;width:auto!important}
+.btn-grey{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:var(--offwhite);color:var(--dark);font-family:var(--f);font-size:15px;font-weight:700;border:1px solid var(--light);cursor:pointer;border-radius:8px;transition:all .2s;justify-content:center}.btn-grey:hover{background:var(--light)}
+.mdx{font-size:var(--fs-modal-desc,15px);color:var(--sdark);line-height:1.6;margin-bottom:10px}
+.mhl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}.mh{padding:4px 9px;background:var(--offwhite);border:1px solid var(--light);border-radius:5px;font-size:12px;font-weight:700;color:var(--dark)}
+.m-video{margin-bottom:10px;border-radius:8px;overflow:hidden;aspect-ratio:16/9}.m-video iframe{width:100%;height:100%;border:none}
+.m-disc{font-size:10px;color:var(--silver);font-style:italic;line-height:1.4;margin-top:auto;padding-top:8px}
+@media(max-width:1024px){.md{grid-template-columns:1fr;height:auto;max-height:none;overflow-y:auto}.mo.on .md{transform:none}.m-left{aspect-ratio:auto;height:50vw;min-height:250px}.mth{position:relative;background:var(--dark);padding:8px}.mo{padding:8px;align-items:flex-start;overflow-y:auto}.mgi{object-fit:cover}}
+@media(max-width:640px){.m-left{height:55vw}.mct{grid-template-columns:1fr}.m-right{padding:20px}.mnm{font-size:20px}.mpr{font-size:24px}.mdx{font-size:14px}.msv{font-size:13px}}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px}.lb.on{display:flex}.lb img{max-width:90vw;max-height:80vh;object-fit:contain;border-radius:8px}
+.lbx{position:absolute;top:20px;right:24px;width:44px;height:44px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;cursor:pointer;font-weight:700}.lbx:hover{background:var(--red)}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;cursor:pointer}.lbn:hover{background:rgba(255,255,255,.2)}.lbp{left:20px}.lbnx{right:20px}.lbc{font-size:13px;color:rgba(255,255,255,.5);font-weight:600}
+
+/* WA FLOAT DUAL */
+.waf{position:fixed;bottom:24px;right:24px;z-index:9998}
+.wab{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer;transition:all .2s;border:none;background:#25d366;overflow:hidden;padding:0}.wab:hover{transform:scale(1.08)}.wab.custom{background:none;box-shadow:none;width:60px;height:60px}.wab.custom img{width:100%;height:100%;object-fit:contain;border-radius:50%}.wab img{width:32px;height:32px;object-fit:contain}
+.wab.rojo{background:var(--red);box-shadow:0 4px 16px var(--redg)}.wab.oscuro{background:var(--dark);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.wam{position:absolute;bottom:68px;right:0;background:rgba(20,20,20,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:var(--r);box-shadow:0 8px 32px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);overflow:hidden;min-width:220px;opacity:0;transform:translateY(10px) scale(.95);pointer-events:none;transition:opacity .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1)}.wam.on{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.wao{display:flex;align-items:center;gap:10px;padding:14px 20px;font-size:14px;font-weight:700;color:rgba(255,255,255,.9);cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08)}.wao:last-child{border:0}.wao:hover{background:rgba(255,255,255,.1)}.wao span{font-size:18px}.wao img{width:20px;height:20px;object-fit:contain}
+/* Chat bubble */
+.wab-bubble{position:absolute;bottom:8px;right:72px;background:rgba(20,20,20,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.95);font-family:var(--f);font-size:13px;font-weight:600;line-height:1.4;padding:12px 16px;border-radius:12px 12px 0 12px;width:300px;white-space:normal;pointer-events:none;opacity:0;transform:translateX(20px);transition:opacity .4s ease,transform .4s ease;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.wab-bubble.on{opacity:1;transform:translateX(0);animation:bubblePulse 2s ease-in-out infinite}
+@keyframes bubblePulse{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.3)}50%{box-shadow:0 8px 32px rgba(237,50,55,.25),0 0 12px rgba(237,50,55,.1)}}
+.wab-bubble::after{content:'';position:absolute;bottom:0;right:-8px;width:0;height:0;border-left:8px solid rgba(20,20,20,.8);border-top:8px solid transparent}
+.wab-ping{position:absolute;top:-2px;right:-2px;width:12px;height:12px;background:var(--red);border-radius:50%;border:2px solid #fff;animation:ping 1.5s ease-in-out infinite;z-index:5}
+@keyframes ping{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.7}}
+
+/* SOCIAL SIDEBAR */
+.ssb{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:9997;display:flex;flex-direction:column;gap:0}
+.ssi{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s cubic-bezier(.22,1,.36,1);border:none;background:rgba(30,30,30,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-right:1px solid rgba(255,255,255,.08)}.ssi:first-child{border-radius:0 10px 0 0}.ssi:last-child{border-radius:0 0 10px 0}
+.ssi:hover{width:52px;background:rgba(30,30,30,.85)}
+.ssi svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+.ssi-ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}.ssi-fb:hover{background:#1877f2}.ssi-yt:hover{background:#ff0000}.ssi-tk:hover{background:#000}
+/* IG dual popup */
+.ssi-igp{position:absolute;left:52px;top:0;background:rgba(20,20,20,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:0 var(--r) var(--r) 0;border:1px solid rgba(255,255,255,.1);overflow:hidden;min-width:180px;opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .2s ease,transform .2s cubic-bezier(.22,1,.36,1)}.ssi-igp.on{opacity:1;transform:translateX(0);pointer-events:auto}
+.ssi-igp a{display:flex;align-items:center;gap:10px;padding:12px 16px;color:rgba(255,255,255,.9);font-size:13px;font-weight:600;font-family:var(--f);border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}.ssi-igp a:last-child{border:0}.ssi-igp a:hover{background:rgba(255,255,255,.1)}
+@media(max-width:768px){.ssb{display:none}
+  .wab-bubble{width:240px;font-size:12px}}
+
+/* FORM MODAL */
+.fm{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0);backdrop-filter:blur(0);display:flex;align-items:center;justify-content:center;padding:32px;transition:background .25s ease,backdrop-filter .25s ease;visibility:hidden;pointer-events:none}.fm.on{background:rgba(0,0,0,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);visibility:visible;pointer-events:auto}
+.fmd{background:#fff;border-radius:var(--r);max-width:480px;width:100%;padding:36px;box-shadow:0 24px 60px rgba(0,0,0,.2);position:relative;transform:scale(.92);opacity:0;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .25s ease}.fm.on .fmd{transform:scale(1);opacity:1}
+.fmh{font-size:20px;font-weight:800;color:var(--dark);margin-bottom:4px}.fms{font-size:13px;color:var(--sdark);margin-bottom:20px}
+.fi{width:100%;padding:10px 14px;border:1px solid var(--light);border-radius:8px;font-family:var(--f);font-size:14px;color:var(--dark);margin-bottom:12px;background:var(--offwhite);transition:border .2s}.fi:focus{outline:none;border-color:var(--red)}
+.fi-ta{resize:vertical;min-height:60px}
+.fsb{width:100%;padding:14px;background:var(--red);color:#fff;font-size:15px;font-weight:700;border:none;border-radius:8px;cursor:pointer;font-family:var(--f);transition:all .2s;margin-top:4px}.fsb:hover{background:var(--redd)}
+
+/* MOBILE NAV DROPDOWN */
+.nmb{display:none;align-items:center;gap:6px;background:none;border:none;color:rgba(255,255,255,.8);font-family:var(--f);font-size:14px;font-weight:700;cursor:pointer;padding:8px 14px;border-radius:8px;transition:all .2s}.nmb:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nmb svg{width:14px;height:14px;fill:currentColor;transition:transform .3s}.nmb.open svg{transform:rotate(180deg)}
+.ndd{display:none;position:absolute;top:100%;left:0;right:0;margin-top:8px;background:rgba(20,20,20,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:var(--r);border:1px solid rgba(255,255,255,.08);padding:12px;box-shadow:0 12px 40px rgba(0,0,0,.3)}.ndd.open{display:block}
+.ndd a{display:block;padding:12px 16px;color:rgba(255,255,255,.8);font-size:15px;font-weight:600;border-radius:8px;transition:all .2s}.ndd a:hover{background:rgba(255,255,255,.08);color:#fff}
+.ndd .nb{display:block;text-align:center;margin-top:8px}
+.ndd-social{display:flex;justify-content:center;gap:20px;padding:16px 16px;margin-top:8px;border-top:1px solid rgba(255,255,255,.08)}.ndd-social a{width:auto;height:auto;border-radius:0;display:flex!important;align-items:center;justify-content:center;background:none!important;border:none!important;transition:all .2s;padding:0!important;position:relative;box-shadow:none}.ndd-social a:hover{opacity:.7;background:none!important}.ndd-social a svg{width:32px;height:32px;fill:rgba(255,255,255,.85)}
+.ndd-badge{position:absolute;top:-6px;right:-8px;font-size:14px;line-height:1;background:none;border:none;padding:0}
+
+@media(max-width:1024px){.hc{padding:0 48px}.nk{display:none}.nmb{display:flex}.ctn{padding:0 24px}header{padding:12px 24px}.svg2{grid-template-columns:repeat(2,1fr)}.cg .cd{min-width:320px;max-width:320px}.abg{grid-template-columns:1fr}.tc{min-width:280px;max-width:280px}.ftg{grid-template-columns:1fr 1fr}.csc{padding:48px}.msp{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:clamp(32px,5vw,52px)}.hp{font-size:15px}.hbtns{gap:10px}.br,.bol,.bo{padding:12px 20px;font-size:14px}.hdots{bottom:80px;left:48px}.hs strong{font-size:22px}}
+@media(max-width:640px){.hc{padding:0 20px;max-width:100%}.ctn{padding:0 20px}header{padding:8px 16px}.nav{padding:10px 16px}.nl img{height:56px;margin:-12px 0 -24px}
+  .hero{min-height:90vh}.hero h1{font-size:clamp(28px,8vw,40px);margin-bottom:16px}.hp{font-size:14px;margin-bottom:24px}.hbtns{flex-direction:column;gap:10px;align-items:stretch}.br,.bol,.bo{padding:14px 20px;font-size:14px;justify-content:center}.hchip{font-size:11px;padding:6px 12px;margin-bottom:20px}.hdots{bottom:70px;left:20px}
+  .hbar{flex-wrap:nowrap;left:12px;right:12px;bottom:12px}.hs{padding:12px 6px;min-width:0}.hs strong{font-size:16px}.hs small{font-size:7px;letter-spacing:1px}
+  .svg2{grid-template-columns:1fr}.cg .cd{min-width:calc(100vw - 40px);max-width:calc(100vw - 40px)}.ci2{height:200px}
+  .cg{-webkit-mask-image:none;mask-image:none;overflow:hidden}
+  .cg-track{animation:none!important;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  .mob-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.mob-nav .cg-arr{width:40px;height:40px;font-size:22px}
+  .ivm{margin-top:20px}.ivm .br{font-size:14px;padding:14px 28px}
+  .pls{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}.pls::-webkit-scrollbar{display:none}.pl{padding:6px 12px;font-size:11px;white-space:nowrap}
+  .invt{flex-direction:column;align-items:flex-start;gap:12px}.invh{font-size:26px}
+  .abg{gap:32px}.abm{height:220px}.abf{width:120px;height:100px;bottom:auto;top:-16px;right:12px}.abtg{padding:10px}.abtg strong{font-size:22px}.abr h2{font-size:22px}.abr p{font-size:13px}.abfs{grid-template-columns:1fr;gap:10px}
+  .tst-inner{padding:28px 0;margin-top:24px}.tstt{font-size:22px}.tstg{padding:0 20px}.tc{min-width:260px;max-width:260px;padding:16px}
+  .csg{height:auto;min-height:100vh}.csc{padding:32px 20px}.csc h2{font-size:28px}
+  .ctab,.mct{flex-direction:column;align-items:stretch}.ctai{flex-direction:column;gap:16px}
+  .cta{padding:80px 0 40px}.cta h2{font-size:28px}
+  .ftg{grid-template-columns:1fr}.ftb{flex-direction:column;gap:4px;text-align:center}
+  .fmd{padding:24px;margin:16px}.mo{padding:8px}.map{height:280px}
+  .svg2{gap:12px}.svc{padding:20px}.svn{font-size:14px}.svd{font-size:12px}}
+</style>
+</head>
+<body>
+
+<header><div class="nav" id="nv"><a href="#" class="nl" id="navLogo">ESE<b>4</b></a><ul class="nk"><li><a href="#inventario">Inventario</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#consignaciones">Consignaciones</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#contacto">Contacto</a></li><li><a href="tel:+56222171297" class="nb">Llamar Ahora</a></li></ul><button class="nmb" id="nmb" onclick="toggleNav()">Menú <svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button><div class="ndd" id="ndd"><a href="#inventario" onclick="closeNav()">Inventario</a><a href="#servicios" onclick="closeNav()">Servicios</a><a href="#consignaciones" onclick="closeNav()">Consignaciones</a><a href="#nosotros" onclick="closeNav()">Nosotros</a><a href="#contacto" onclick="closeNav()">Contacto</a><a href="tel:+56222171297" class="nb" onclick="closeNav()">Llamar Ahora</a><div class="ndd-social" id="nddSoc"></div></div></div></header>
+
+<section class="hero" id="hero"><div class="hbg" id="hbg"></div><div class="hc"><div class="hchip"><span class="hdot"></span> Automotora y Servicio Técnico · Lo Barnechea</div><h1 id="ht"></h1><p class="hp" id="hsu"></p><div class="hbtns"><a id="hb1" href="#" class="br"></a><a id="hb2" href="#" class="bol"></a></div></div><div class="hdots" id="hd"></div><div class="hbar" id="hbar"></div></section>
+
+<section class="brs"><div class="brt"><span>BMW</span><span>Porsche</span><span>Mercedes-Benz</span><span>Audi</span><span>Land Rover</span><span>Volvo</span><span>MINI</span><span>Subaru</span><span>Jeep</span><span>Peugeot</span><span>BMW</span><span>Porsche</span><span>Mercedes-Benz</span><span>Audi</span><span>Land Rover</span><span>Volvo</span><span>MINI</span><span>Subaru</span><span>Jeep</span><span>Peugeot</span></div></section>
+
+<section class="inv" id="inventario"><div class="ctn"><div class="invt"><div><div class="lbl">Vehículos Seleccionados</div><h2 class="invh">Inventario en vitrina</h2></div><div class="pls" id="pls"></div></div><div class="cg" id="cg"><div class="ld">Cargando inventario...</div></div><div class="ivm"><a href="ese4inventario.html" class="br">Ver todos los vehículos →</a></div></div></section>
+
+<section class="svc" id="servicios"><div class="svbg"><img id="svbi" src="" alt=""></div><div class="ctn"><div class="svh"><div class="lbl">ESE4 Service</div><h2 class="svt">Servicio técnico especializado</h2><p class="svsb">Personal altamente calificado y herramientas de última generación.</p></div><div class="svg2" id="sg"><div class="ld">Cargando servicios...</div></div></div></section>
+
+<section class="csg" id="consignaciones"><div class="csbg"><img id="csbi" src="" alt=""></div><div class="csc"><div class="lbl">Consignaciones</div><h2 id="cst"></h2><p id="cstx"></p><a href="#" class="br" onclick="openCF();return false" id="csb"></a></div></section>
+
+<section class="abt" id="nosotros"><div class="ctn"><div class="abg"><div class="abi"><img class="abm" id="abi1" src="" alt=""><img class="abf" id="abi2" src="" alt=""><div class="abtg"><strong id="abbn">10+</strong><span id="abbl">Años</span></div></div><div class="abr"><div class="lbl">Quiénes Somos</div><h2 id="abt">Un negocio familiar con estándares internacionales</h2><p id="abp1"></p><p id="abp2"></p><div class="abfs"><div class="af"><div class="afi">✓</div><div><div class="aft">Multimarca</div><div class="afd">BMW, Porsche, Mercedes, Audi</div></div></div><div class="af"><div class="afi">✓</div><div><div class="aft">Equipamiento Pro</div><div class="afd">Diagnóstico última generación</div></div></div><div class="af"><div class="afi">✓</div><div><div class="aft">Servicio Integral</div><div class="afd">Venta, taller, consignación</div></div></div><div class="af"><div class="afi">✓</div><div><div class="aft">Lo Barnechea</div><div class="afd">Av. Las Condes 14607</div></div></div></div></div></div></div><div class="tst-inner"><div class="ctn"><div class="tsth"><div class="lbl" style="justify-content:center">Clientes Satisfechos</div><h2 class="tstt">Confianza que se construye</h2><div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px"><span style="color:#f59e0b;font-size:18px">★★★★★</span><span style="font-weight:800;color:var(--dark)">5.0</span><span style="color:var(--sdark);font-size:14px">en Google Reviews</span></div></div></div><div class="tstg" id="tg"><div class="ld">Cargando testimonios...</div></div></div></section>
+
+<section class="cta" id="contacto"><div class="ctn"><div class="lbl" style="justify-content:center">Contacto</div><h2>¿Listo para conocer <em>ESE4</em>?</h2><p>Visítanos en Lo Barnechea o escríbenos directo por WhatsApp.</p><div class="ctab"><a id="cwa" href="#" class="br bwa">WhatsApp Directo</a><a href="tel:+56222171297" class="br">Llamar Ahora</a></div></div>
+<div class="map" id="mapa"><iframe id="mf" src="" allowfullscreen loading="lazy"></iframe></div>
+<footer><div class="ctn"><div class="ftg"><div style="text-align:left"><div class="ftl" id="ftLogo">ESE<b>4</b></div><p class="ftd">Automotora y servicio técnico especializado<br>en vehículos premium.</p><div class="fts"><a href="#" id="fi">IG</a><a href="#" id="ff">FB</a><a href="#" id="fy">YT</a></div></div><div class="ftc"><h4>Vehículos</h4><a href="ese4inventario.html">Inventario</a><a href="#consignaciones">Consignación</a></div><div class="ftc"><h4>Servicios</h4><a href="#servicios">Ver servicios</a></div><div class="ftc"><h4>Contacto</h4><a id="fd" href="#mapa"></a><a id="ft" href="#"></a><a id="fe" href="#"></a><a id="xh2"></a></div></div><div class="ftb"><span>© 2026 ESE4 Automotores</span><span id="fd2"></span></div></div></footer>
+</section>
+
+<!-- CAR MODAL -->
+<div class="mo" id="cm" onclick="if(event.target===this)xm()"><div class="md"><div class="mx" onclick="xm()">✕</div><div class="m-left"><img class="mgi" id="mi" src="" alt="" onclick="olb(gidx)"><div class="mgz">Ampliar</div><div class="mth" id="mts"></div></div><div class="m-right"><div class="mbg" id="mbg"></div><div class="mbr" id="mbr2"></div><div class="mnm" id="mnm"></div><div class="mpr" id="mpr"></div><div class="msp" id="msp2"></div><div class="mct" id="mct2"></div><div class="mdx" id="mdx"></div><div class="mhl" id="mhl2"></div><div class="m-video" id="mvid" style="display:none"></div><div class="m-disc">*Los datos aquí expresados son de referencia y pueden variar sin previo aviso.</div></div></div></div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lbx" onclick="if(event.target===this)xlb()"><div class="lbx" onclick="xlb()">✕</div><div class="lbn lbp" onclick="lbp()">‹</div><img id="lbi" src="" alt=""><div class="lbn lbnx" onclick="lbn2()">›</div><div class="lbc" id="lbct"></div></div>
+
+<!-- WA FLOAT DUAL -->
+<!-- SOCIAL SIDEBAR -->
+<div class="ssb" id="ssb">
+  <div class="ssi ssi-ig" style="position:relative" onclick="toggleIG()"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.5.2 5 1.7 5.1 5.1.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.2 3.4-1.7 5-5.1 5.1-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.5-.2-5-1.7-5.1-5.1C2 15.8 2 15.4 2 12.2s0-3.6.1-4.8c.2-3.4 1.7-5 5.1-5.1C8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-9.4a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg>
+    <div class="ssi-igp" id="igp"><a href="#" id="ig1" target="_blank">🚗 ESE4 Automotores</a><a href="#" id="ig2" target="_blank">🔧 ESE4 Service</a></div>
+  </div>
+  <a class="ssi ssi-fb" id="sfb" href="#" target="_blank"><svg viewBox="0 0 24 24"><path d="M24 12c0-6.6-5.4-12-12-12S0 5.4 0 12c0 6 4.4 10.9 10.1 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4C19.6 22.9 24 18 24 12z"/></svg></a>
+  <a class="ssi ssi-yt" id="syt" href="#" target="_blank"><svg viewBox="0 0 24 24"><path d="M23.5 6.2s-.2-1.6-.9-2.3c-.9-.9-1.8-.9-2.3-1C17 2.6 12 2.6 12 2.6s-5 0-8.3.3c-.5.1-1.5.1-2.3 1-.7.7-.9 2.3-.9 2.3S.2 8.1.2 10v1.8c0 1.9.3 3.8.3 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.1.2 7.1.2s5 0 8.3-.3c.5-.1 1.5-.1 2.3-1 .7-.7.9-2.3.9-2.3s.3-1.9.3-3.8V10c0-1.9-.3-3.8-.3-3.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+  <a class="ssi ssi-tk" id="stk" href="#" target="_blank" style="display:none"><svg viewBox="0 0 24 24"><path d="M19.3 5.3A4.5 4.5 0 0116.5 2h-3.4v13.5a2.8 2.8 0 11-2-2.7V9.3a6.3 6.3 0 105.5 6.2V9.8a8 8 0 004.6 1.5V7.8a4.5 4.5 0 01-1.9-2.5z"/></svg></a>
+</div>
+
+<div class="waf" id="waf"><div class="wab-bubble" id="wabb"></div><div class="wam" id="wam"><div class="wao" id="wav" onclick="goWA('ventas')"><span>🚗</span> Ventas</div><div class="wao" id="wac" onclick="goWA('consig')"><span>🤝</span> Consignación</div><div class="wao" id="was" onclick="goWA('servicio')"><span>🔧</span> Servicio Técnico</div></div><div style="position:relative;display:inline-block"><button class="wab" id="wab" onclick="toggleWA()">💬</button><div class="wab-ping" id="waping"></div></div></div>
+
+<!-- FORM MODALS -->
+<div class="fm" id="sfm" onclick="if(event.target===this)this.classList.remove('on')"><div class="fmd"><div class="fmx" onclick="document.getElementById('sfm').classList.remove('on')">✕</div><div class="fmh" id="sfmh">Solicitar Servicio</div><div class="fms">Completa tus datos y te contactamos por WhatsApp</div><input class="fi" id="sf_nom" placeholder="Nombre completo"><input class="fi" id="sf_tel" placeholder="Teléfono"><input class="fi" id="sf_email" placeholder="Email"><input class="fi" id="sf_auto" placeholder="Marca y modelo del auto"><input class="fi" id="sf_pat" placeholder="Patente"><input class="fi" id="sf_km" placeholder="Kilómetros"><textarea class="fi fi-ta" id="sf_msg" placeholder="Mensaje o comentario"></textarea><button class="fsb" onclick="sendSF()">Enviar por WhatsApp →</button></div></div>
+
+<div class="fm" id="cfm" onclick="if(event.target===this)this.classList.remove('on')"><div class="fmd"><div class="fmx" onclick="document.getElementById('cfm').classList.remove('on')">✕</div><div class="fmh">Consignar mi Vehículo</div><div class="fms">Completa los datos y te contactamos por WhatsApp</div><input class="fi" id="cf_nom" placeholder="Nombre completo"><input class="fi" id="cf_tel" placeholder="Teléfono"><input class="fi" id="cf_email" placeholder="Email"><input class="fi" id="cf_auto" placeholder="Marca y modelo del auto"><input class="fi" id="cf_ano" placeholder="Año"><input class="fi" id="cf_km" placeholder="Kilómetros"><input class="fi" id="cf_pat" placeholder="Patente"><input class="fi" id="cf_due" placeholder="Cantidad de dueños"><textarea class="fi fi-ta" id="cf_msg" placeholder="Mensaje o comentario"></textarea><button class="fsb" onclick="sendCF()">Enviar por WhatsApp →</button></div></div>
+
+<div class="fm" id="afm" onclick="if(event.target===this)this.classList.remove('on')"><div class="fmd"><div class="fmx" onclick="document.getElementById('afm').classList.remove('on')">✕</div><div class="fmh" id="afmh">Agendar Visita</div><div class="fms">Selecciona fecha y hora para visitar el vehículo</div><input class="fi" id="af_nom" placeholder="Nombre completo"><input class="fi" id="af_tel" placeholder="Teléfono"><input class="fi" id="af_auto" placeholder="Vehículo de interés" readonly><input class="fi" type="date" id="af_fecha" onchange="updateHoras()"><select class="fi" id="af_hora"><option value="">Selecciona hora</option></select><button class="fsb" onclick="sendAF()">Enviar por WhatsApp →</button></div></div>
+
+<script>
+const A=location.origin+'/test/wp-json';
+const J=location.origin+'/ese4data.json';
+let C=null,cars=[],slides=[],cc=null,gidx=0,csl=0,stm=null,svcName='';
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const ico=v=>v&&(v.startsWith('http')||v.startsWith('/'))?`<img src="${v}" style="width:18px;height:18px;object-fit:contain">`:v;
+const fk=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+
+// CACHE
+function gc(k){try{const d=JSON.parse(localStorage.getItem('e4_'+k));if(d&&Date.now()-d.t<300000)return d.v}catch(e){}return null}
+function sc(k,v){try{localStorage.setItem('e4_'+k,JSON.stringify({v,t:Date.now()}))}catch(e){}}
+
+async function init(){
+  // 1. Show cached data instantly
+  const cc2=gc('cfg'),cv=gc('cars'),cs=gc('svcs'),ct=gc('test'),csl2=gc('slides');
+  if(cc2){C=cc2;applyC()}if(cv&&cv.length){cars=cv;buildP();rC()}if(cs&&cs.length)rS(cs);if(ct&&ct.length)rT(ct);if(csl2&&csl2.length){slides=csl2;rSl()}
+  
+  // 2. Try static JSON (instant, single file)
+  try{
+    const r=await fetch(J+'?v='+Date.now());
+    if(r.ok){const d=await r.json();
+      C=d.config;sc('cfg',C);applyC();
+      if(d.vehiculos?.length){cars=d.vehiculos.map(c=>({id:c.id,br:c.acf?.marca||'',nm:(c.acf?.modelo||'')+(c.acf?.version?' '+c.acf.version:'')+(c.acf?.ano?' '+c.acf.ano:''),pr:c.acf?.precio||0,km:c.acf?.kilometraje||0,en:c.acf?.motor||'',cb:c.acf?.combustible||'',tr:c.acf?.transmision||'',ct:c.acf?.categoria?.toLowerCase()||'suv',im:c.featured_image_url||c.gallery?.[0]||'',bd:c.badge_info?.label||'',bc:c.badge_info?.color||'',gl:c.gallery||[],hl:c.acf?.highlights?c.acf.highlights.split(',').map(h=>h.trim()):[],ds:c.acf?.descripcion||'',vid:c.acf?.video_url||'',dest:c.acf?.destacado||false,bdk:c.acf?.badge||''}));sc('cars',cars);buildP();rC()}
+      if(d.servicios?.length){const sv=d.servicios.map(x=>({n:x.title,i:x.acf?.icono||'🔧',d:x.acf?.descripcion||'',bt:x.acf?.link_texto||'Solicitar →',o:x.acf?.orden||0})).sort((a,b)=>a.o-b.o);sc('svcs',sv);rS(sv)}
+      if(d.testimonios?.length){const ts=d.testimonios.map(x=>({n:x.acf?.nombre_cliente||x.title,tx:x.acf?.texto||'',st:x.acf?.estrellas||'5',fu:x.acf?.fuente||'Google Reviews',in:x.acf?.inicial||(x.acf?.nombre_cliente||'?')[0]}));sc('test',ts);rT(ts)}
+      if(d.slides?.length){slides=d.slides.filter(x=>x.featured_image_url).map(x=>({img:x.featured_image_url,imgMob:x.acf?.slide_imagen_movil||'',t:x.acf?.slide_titulo||x.title,s:x.acf?.slide_subtitulo||'',l:x.acf?.slide_link||'#',b:x.acf?.slide_btn_texto||'Ver →',o:x.acf?.slide_orden||0})).sort((a,b)=>a.o-b.o);sc('slides',slides);rSl()}
+      console.log('✅ Loaded from static JSON');fGR();return}
+  }catch(e){}
+  
+  // 3. Fallback to API calls in parallel
+  await Promise.all([fCfg(),fCars(),fSvcs(),fTest(),fSlides()]);
+}
+init();
+
+// CONFIG
+async function fCfg(){try{const r=await fetch(A+'/ese4/v1/config');C=await r.json();sc('cfg',C);applyC()}catch(e){}}
+function applyC(){if(!C)return;
+  if(!slides.length){const bg=$('hbg');
+    const isMob=window.innerWidth<=768;
+    const heroVid=isMob?C.hero.video_movil:C.hero.video;
+    const heroImg=isMob?(C.hero.imagen_movil||C.hero.imagen):C.hero.imagen;
+    if(heroVid)bg.innerHTML=`<video autoplay muted loop playsinline><source src="${heroVid}" type="video/mp4"></video>`;else if(heroImg)bg.innerHTML=`<img src="${heroImg}">`;
+    $('ht').innerHTML=(C.hero.titulo||'').replace(new RegExp(window._accentWord||'premium','i'),'<em>'+(window._accentWord||'premium')+'</em>');$('hsu').textContent=C.hero.subtitulo||'';
+    $('hb1').textContent=C.hero.btn1_texto||'';$('hb1').href=C.hero.btn1_url||'#';$('hb2').textContent=C.hero.btn2_texto||'';$('hb2').href=C.hero.btn2_url||'#'}
+  // Stats bar from config
+  if(C.stats&&$('hbar')){$('hbar').innerHTML=C.stats.map(s=>`<div class="hs"><strong>${s.num.replace(/([+%★⭐])/g,'<span>$1</span>')}</strong><small>${s.label}</small></div>`).join('')}
+  // Servicios image
+  const isMob=window.innerWidth<=768;
+  if(C.servicios_fondo){$('svbi').src=isMob?(C.servicios_fondo_movil||C.servicios_fondo):C.servicios_fondo}
+  // Consignaciones
+  if(C.consig){$('cst').textContent=C.consig.titulo||'';$('cstx').textContent=C.consig.texto||'';$('csb').textContent=C.consig.btn||'';const csImg=isMob?(C.consig.imagen_movil||C.consig.imagen):C.consig.imagen;if(csImg)$('csbi').src=csImg}
+  // Nosotros from config
+  if(C.about){
+    if($('abt'))$('abt').textContent=C.about.titulo||'';
+    if($('abp1'))$('abp1').textContent=C.about.texto1||'ESE4 nació de la pasión por los automóviles y la convicción de que en Chile se puede ofrecer un servicio de primer nivel mundial.';
+    if($('abp2'))$('abp2').textContent=C.about.texto2||'Fundada por la familia Scrigna —con formación en talleres de competición y concesionarios de alta gama— hoy somos referente en venta, consignación y servicio técnico premium.';
+    if($('abbn'))$('abbn').textContent=C.about.badge_num||'10+';
+    if($('abbl'))$('abbl').textContent=C.about.badge_label||'Años';
+    if(C.about.img1&&$('abi1'))$('abi1').src=C.about.img1;
+    if(C.about.img2&&$('abi2'))$('abi2').src=C.about.img2}
+  const e=C.empresa;if(e){
+    if(e.logo){$('navLogo').innerHTML=`<img src="${e.logo}" alt="${e.nombre}">`;$('ftLogo').innerHTML=`<img src="${e.logo}" alt="${e.nombre}" style="height:40px">`}
+    const wa='https://wa.me/'+e.wa?.replace(/[^0-9]/g,'');$('cwa').href=wa;
+    $('fd').textContent=e.dir;$('ft').textContent=e.tel;$('ft').href='tel:'+e.tel;$('fe').textContent=e.email;$('fe').href='mailto:'+e.email;$('fd2').textContent=e.dir;if($('xh2'))$('xh2').textContent=e.hor;
+    if(e.ig)$('fi').href=e.ig;if(e.fb)$('ff').href=e.fb;if(e.yt)$('fy').href=e.yt;
+    // Social sidebar
+    if(e.ig){$('ig1').href=e.ig;$('ig1').textContent='🚗 ESE4 Automotores'}
+    if(e.ig2){$('ig2').href=e.ig2;$('ig2').textContent='🔧 ESE4 Service'}else{$('ig2').style.display='none'}
+    if(!e.ig&&!e.ig2)document.querySelector('.ssi-ig').style.display='none';
+    if(e.fb)$('sfb').href=e.fb;else $('sfb').style.display='none';
+    if(e.yt)$('syt').href=e.yt;else $('syt').style.display='none';
+    if(e.tk){$('stk').href=e.tk;$('stk').style.display='flex'}
+    // Mobile nav social icons
+    const nds=$('nddSoc');if(nds){let sh='';const igSvg='<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.5.2 5 1.7 5.1 5.1.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.2 3.4-1.7 5-5.1 5.1-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.5-.2-5-1.7-5.1-5.1C2 15.8 2 15.4 2 12.2s0-3.6.1-4.8c.2-3.4 1.7-5 5.1-5.1C8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-9.4a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg>';
+      if(e.ig)sh+=`<a href="${e.ig}" target="_blank">${igSvg}<span class="ndd-badge">🚗</span></a>`;
+      if(e.ig2)sh+=`<a href="${e.ig2}" target="_blank">${igSvg}<span class="ndd-badge">🔧</span></a>`;
+      if(e.fb)sh+=`<a href="${e.fb}" target="_blank"><svg viewBox="0 0 24 24"><path d="M24 12c0-6.6-5.4-12-12-12S0 5.4 0 12c0 6 4.4 10.9 10.1 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4C19.6 22.9 24 18 24 12z"/></svg></a>`;
+      if(e.yt)sh+=`<a href="${e.yt}" target="_blank"><svg viewBox="0 0 24 24"><path d="M23.5 6.2s-.2-1.6-.9-2.3c-.9-.9-1.8-.9-2.3-1C17 2.6 12 2.6 12 2.6s-5 0-8.3.3c-.5.1-1.5.1-2.3 1-.7.7-.9 2.3-.9 2.3S.2 8.1.2 10v1.8c0 1.9.3 3.8.3 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.1.2 7.1.2s5 0 8.3-.3c.5-.1 1.5-.1 2.3-1 .7-.7.9-2.3.9-2.3s.3-1.9.3-3.8V10c0-1.9-.3-3.8-.3-3.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>`;
+      if(e.tk)sh+=`<a href="${e.tk}" target="_blank"><svg viewBox="0 0 24 24"><path d="M19.3 5.3A4.5 4.5 0 0116.5 2h-3.4v13.5a2.8 2.8 0 11-2-2.7V9.3a6.3 6.3 0 105.5 6.2V9.8a8 8 0 004.6 1.5V7.8a4.5 4.5 0 01-1.9-2.5z"/></svg></a>`;
+      nds.innerHTML=sh}
+    $('mf').src='https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q='+encodeURIComponent(e.dir)}
+  // WA button style
+  const ws=C.wa?.estilo||'whatsapp';const wb=$('wab');
+  const hasCustomFloat=C.estilo?.icon_wa_float&&(C.estilo.icon_wa_float.startsWith('http')||C.estilo.icon_wa_float.startsWith('/'));
+  if(!hasCustomFloat){wb.className='wab'+(ws!=='whatsapp'?' '+ws:'')}
+  // Visual style from config
+  if(C.estilo){
+    const st=C.estilo;
+    const fs=st.font_size==='grande'?2:st.font_size==='muy_grande'?4:0;
+    if(fs)document.documentElement.style.setProperty('--fs-bump',fs+'px');
+    if(st.font_weight&&st.font_weight!=='800')document.documentElement.style.setProperty('--fw',st.font_weight);
+    if(st.accent&&st.accent!=='#ed3237'){document.documentElement.style.setProperty('--red',st.accent);document.documentElement.style.setProperty('--redd',st.accent)}
+    window._accentWord=st.accent_word||'premium';
+    window._icons={motor:st.icon_motor||'🔥',trans:st.icon_trans||'⚙',km:st.icon_km||'🔢',cat:st.icon_cat||'🚗'};
+    // Per-area fonts
+    if(st.fs){const f=st.fs,s=document.documentElement.style;
+      if(f.hero)s.setProperty('--fs-hero',f.hero+'px');if(f.hero_sub)s.setProperty('--fs-hero-sub',f.hero_sub+'px');
+      if(f.card_title)s.setProperty('--fs-card-title',f.card_title+'px');if(f.card_price)s.setProperty('--fs-card-price',f.card_price+'px');
+      if(f.modal_name)s.setProperty('--fs-modal-name',f.modal_name+'px');if(f.modal_price)s.setProperty('--fs-modal-price',f.modal_price+'px');if(f.modal_desc)s.setProperty('--fs-modal-desc',f.modal_desc+'px');
+      if(f.svc_title)s.setProperty('--fs-svc-title',f.svc_title+'px');if(f.footer)s.setProperty('--fs-footer',f.footer+'px')}
+    // WA dual button icons
+    const wav=$('wav'),was=$('was');
+    if(wav)wav.innerHTML=`<span>${ico(st.icon_wa_ventas||'🚗')}</span> Ventas`;
+    if(was)was.innerHTML=`<span>${ico(st.icon_wa_servicio||'🔧')}</span> Servicio Técnico`;
+    const wab=$('wab');if(wab){const fi=st.icon_wa_float||'💬';if(fi.startsWith('http')||fi.startsWith('/')){wab.innerHTML=`<img src="${fi}">`;wab.classList.add('custom')}else{wab.innerHTML=fi;wab.classList.remove('custom')}}
+  }
+}
+
+// SLIDES
+async function fSlides(){try{const r=await fetch(A+'/wp/v2/hero_slides?per_page=5');const s=await r.json();slides=s.filter(x=>x.featured_image_url).map(x=>({img:x.featured_image_url,imgMob:x.acf?.slide_imagen_movil||'',t:x.acf?.slide_titulo||x.title.rendered,s:x.acf?.slide_subtitulo||'',l:x.acf?.slide_link||'#',b:x.acf?.slide_btn_texto||'Ver Vehículo →',o:x.acf?.slide_orden||0})).sort((a,b)=>a.o-b.o);sc('slides',slides);if(slides.length)rSl()}catch(e){}}
+function rSl(){if(!slides.length)return;sSl(0);if(slides.length>1){$('hd').innerHTML=slides.map((_,i)=>`<div class="hdi ${i===0?'on':''}" onclick="gSl(${i})"></div>`).join('');stm=setInterval(()=>gSl((csl+1)%slides.length),5000)}}
+function sSl(i){const s=slides[i];csl=i;const isMob=window.innerWidth<=768;const img=(isMob&&s.imgMob)?s.imgMob:s.img;$('hbg').innerHTML=`<img src="${img}">`;$('ht').innerHTML=s.t.replace(new RegExp(window._accentWord||'premium','i'),'<em>'+(window._accentWord||'premium')+'</em>');$('hsu').textContent=s.s;$('hb1').textContent=s.b;$('hb1').href=s.l;document.querySelectorAll('.hdi').forEach((d,j)=>d.classList.toggle('on',j===i))}
+function gSl(i){if(stm)clearInterval(stm);sSl(i);stm=setInterval(()=>gSl((csl+1)%slides.length),5000)}
+
+// CARS
+async function fCars(){try{const r=await fetch(A+'/wp/v2/vehiculos?per_page=6');const w=await r.json();cars=w.map(c=>({id:c.id,br:c.acf?.marca||'',nm:(c.acf?.modelo||'')+(c.acf?.version?' '+c.acf.version:'')+(c.acf?.ano?' '+c.acf.ano:''),pr:c.acf?.precio||0,km:c.acf?.kilometraje||0,en:c.acf?.motor||'',cb:c.acf?.combustible||'',tr:c.acf?.transmision||'',ct:c.acf?.categoria?.toLowerCase()||'suv',im:c.featured_image_url||c.gallery?.[0]?.full||'',bd:c.badge_info?.label||'',bc:c.badge_info?.color||'',gl:(c.gallery||[]).map(g=>g.full),hl:c.acf?.highlights?c.acf.highlights.split(',').map(h=>h.trim()):[],ds:c.acf?.descripcion||'',vid:c.acf?.video_url||'',dest:c.acf?.destacado||false,bdk:c.acf?.badge||''}));sc('cars',cars);buildP();rC()}catch(e){}}
+function buildP(){$('pls').innerHTML=`<button class="pl on" onclick="fC('all')">Todos</button><button class="pl" onclick="fC('recien_llegado')">Recién Llegados</button><button class="pl" onclick="fC('nuevo_precio')">Nuevo Precio</button><button class="pl" onclick="fC('reservado')">Reservados</button>`}
+function rC(f){const g=$('cg');
+  let l=cars.filter(c=>c.dest&&c.bdk!=='vendido'&&c.bdk!=='no_disponible');
+  if(f&&f!=='all')l=l.filter(c=>c.bdk===f);
+  if(!l.length){g.innerHTML='<div class="ld">No hay vehículos</div>';return}
+  const cards=l.map(c=>`<div class="cd" onclick="oM(${c.id})"><div class="ci2"><img src="${c.im}" alt="${c.br}">${c.bd?`<div class="cbg" style="${c.bc?'background:'+c.bc:''}">${c.bd}</div>`:''}</div><div class="cb"><div class="cn">${c.br} ${c.nm}</div><div class="csp"><div class="sp"><i>⚡</i>${c.en}</div><div class="sp"><i>⚙</i>${c.tr}</div><div class="sp"><i>📏</i>${fk(c.km)}km</div></div><div class="cf"><div class="cp">${fmt(c.pr)}</div><button class="cl">Ver Detalle →</button></div></div></div>`).join('');
+  const isMob=window.innerWidth<=640;
+  // Remove old mobile nav
+  const oldNav=document.getElementById('mob-cg-nav');if(oldNav)oldNav.remove();
+  if(isMob){
+    // Mobile: single card, manual arrows + CTA
+    g.innerHTML=`<div class="cg-track" id="cgt">${cards}</div>`;
+    window._cgIdx=0;window._cgLen=l.length;
+    const navRow=document.createElement('div');navRow.id='mob-cg-nav';navRow.className='mob-nav';
+    navRow.innerHTML=`<div class="cg-arr" onclick="cgMob(-1)">‹</div><a href="ese4inventario.html" class="br" style="flex:1;margin:0 10px;justify-content:center;text-align:center;font-size:13px;padding:12px 16px">Ver todo el inventario →</a><div class="cg-arr" onclick="cgMob(1)">›</div>`;
+    g.parentElement.insertBefore(navRow,g);
+    const ivmEl=document.querySelector('.ivm');if(ivmEl)ivmEl.style.display='none';
+  }else{
+    // Desktop: infinite CSS loop like reviews
+    g.innerHTML=`<div class="cg-track" id="cgt">${cards}${cards}</div>`;
+    $('cgt').style.animationDuration=(l.length*7)+'s';
+    const ivmEl=document.querySelector('.ivm');if(ivmEl)ivmEl.style.display='';
+  }}
+function cgMob(dir){const t=$('cgt');if(!t)return;const card=t.querySelector('.cd');if(!card)return;const w=card.offsetWidth+24;window._cgIdx=Math.max(0,Math.min(window._cgIdx+dir,window._cgLen-1));t.style.transform=`translateX(-${window._cgIdx*w}px)`}
+// Precise nav scroll — offset for fixed nav
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(!id||id==='#')return;const el=document.querySelector(id);if(!el)return;e.preventDefault();const navH=document.querySelector('.nav')?.offsetHeight||70;const top=el.getBoundingClientRect().top+window.scrollY-navH-16;window.scrollTo({top,behavior:'smooth'});closeNav()})});
+function fC(c){document.querySelectorAll('.pl').forEach(p=>p.classList.remove('on'));event.target.classList.add('on');rC(c)}
+
+// SERVICES
+async function fSvcs(){try{const r=await fetch(A+'/wp/v2/servicios?per_page=20');const s=await r.json();const sv=s.map(x=>({n:x.title.rendered,i:x.acf?.icono||'🔧',d:x.acf?.descripcion||'',bt:x.acf?.link_texto||'Solicitar →',o:x.acf?.orden||0})).sort((a,b)=>a.o-b.o);sc('svcs',sv);if(sv.length)rS(sv)}catch(e){}}
+function rS(sv){$('sg').innerHTML=sv.map(s=>`<div class="svc2"><div class="svi">${ico(s.i)}</div><h3 class="svn">${s.n}</h3><p class="svd">${s.d}</p><span class="svl" onclick="openSF('${s.n}')">${s.bt}</span></div>`).join('')}
+
+// TESTIMONIALS
+async function fTest(){try{const r=await fetch(A+'/wp/v2/testimonios?per_page=10');const t=await r.json();const ts=t.map(x=>({n:x.acf?.nombre_cliente||x.title.rendered,tx:x.acf?.texto||'',st:x.acf?.estrellas||'5',fu:x.acf?.fuente||'Google Reviews',in:x.acf?.inicial||(x.acf?.nombre_cliente||'?')[0]}));sc('test',ts);if(ts.length)rT(ts);
+    fGR()}catch(e){fGR()}}
+function rT(ts){const cards=ts.map(t=>{const photo=t.ph?`<div class="tav"><img src="${t.ph}" alt="${t.n}"></div>`:`<div class="tav-ini">${t.in}</div>`;const stars='★'.repeat(parseInt(t.st))+'☆'.repeat(5-parseInt(t.st));return`<div class="tc"><div class="ta">${photo}<div class="ta-info"><div class="tn">${t.n}</div><div class="tt">${t.time||''}</div></div></div><div class="tst-stars">${stars}</div><p class="ttx">${t.tx}</p></div>`}).join('');
+  $('tg').innerHTML=`<div class="tstg-track">${cards}${cards}</div>`}
+
+// GOOGLE REVIEWS
+async function fGR(){try{
+  const r=await fetch(A+'/ese4/v1/reviews');const d=await r.json();
+  if(d.reviews&&d.reviews.length){const ts=d.reviews.map(r=>({n:r.n,tx:r.tx.length>160?r.tx.substring(0,160)+'...':r.tx,st:r.st,fu:'Google Reviews',in:r.in,ph:r.ph||'',time:r.time||''}));rT(ts);
+    const ratingEl=document.querySelector('.tstt+div');
+    if(ratingEl&&d.rating)ratingEl.innerHTML=`<span style="color:#f59e0b;font-size:18px">${'★'.repeat(Math.round(d.rating))}</span><span style="font-weight:800;color:var(--dark)">${d.rating}</span><span style="color:var(--sdark);font-size:14px">(${d.total} reseñas) · Google Reviews</span>`;
+    console.log('✅ Google Reviews:',d.reviews.length,'acumuladas')}
+  }catch(e){console.log('Google Reviews:',e)}}
+
+// FORMS
+function openSF(name){svcName=name;$('sfmh').textContent='Solicitar: '+name;$('sfm').classList.add('on')}
+function openCF(){$('cfm').classList.add('on')}
+function sendSF(){const wa=(C?.wa?.servicios||'+56953969523').replace(/[^0-9]/g,'');const d={nom:$('sf_nom').value,tel:$('sf_tel').value,email:$('sf_email').value,auto:$('sf_auto').value,pat:$('sf_pat').value,km:$('sf_km').value,msg:$('sf_msg').value};
+  const m=`*Solicitud de Servicio: ${svcName}*\n\nNombre: ${d.nom}\nTelefono: ${d.tel}\nEmail: ${d.email}\nVehiculo: ${d.auto}\nPatente: ${d.pat}\nKm: ${d.km}\n\nComentario: ${d.msg}`;
+  window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(m),'_blank');$('sfm').classList.remove('on')}
+function sendCF(){const wa=(C?.wa?.consig||'+56961259954').replace(/[^0-9]/g,'');const d={nom:$('cf_nom').value,tel:$('cf_tel').value,email:$('cf_email').value,auto:$('cf_auto').value,ano:$('cf_ano').value,km:$('cf_km').value,pat:$('cf_pat').value,due:$('cf_due').value,msg:$('cf_msg').value};
+  const m=`*Solicitud de Consignacion*\n\nVehiculo: ${d.auto} ${d.ano}\nKm: ${d.km}\nPatente: ${d.pat}\nDuenos: ${d.due}\n\nNombre: ${d.nom}\nTelefono: ${d.tel}\nEmail: ${d.email}\n\nComentario: ${d.msg}`;
+  window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(m),'_blank');$('cfm').classList.remove('on')}
+
+// AGENDAR VISITA
+let agendarAuto='';
+function openAF(auto){agendarAuto=auto;$('af_auto').value=auto;
+  // Allow today
+  const now=new Date();$('af_fecha').min=now.toISOString().split('T')[0];
+  $('af_fecha').value='';$('af_hora').innerHTML='<option value="">Selecciona fecha primero</option>';
+  $('af_nom').value='';$('af_tel').value='';
+  $('afm').classList.add('on')}
+function updateHoras(){const d=$('af_fecha').value;if(!d)return;const dt=new Date(d+'T12:00:00');const day=dt.getDay();
+  if(day===0){$('af_hora').innerHTML='<option value="">Domingo no disponible</option>';return}
+  let start=9,end=18;
+  if(day===5)end=17;
+  if(day===6){start=10;end=14}
+  const now=new Date();const isToday=d===now.toISOString().split('T')[0];
+  const currentH=now.getHours();const currentM=now.getMinutes();
+  let opts='<option value="">Selecciona hora</option>';
+  for(let h=start;h<end;h++){
+    // :00
+    if(!isToday||h>currentH||(h===currentH&&0>currentM)){
+      opts+=`<option value="${h.toString().padStart(2,'0')}:00">${h.toString().padStart(2,'0')}:00</option>`}
+    // :30
+    if(h<end-1||day===6){if(!isToday||h>currentH||(h===currentH&&30>currentM)){
+      opts+=`<option value="${h.toString().padStart(2,'0')}:30">${h.toString().padStart(2,'0')}:30</option>`}}
+  }
+  if(opts==='<option value="">Selecciona hora</option>')opts='<option value="">No hay horas disponibles hoy</option>';
+  $('af_hora').innerHTML=opts}
+function sendAF(){const wa=(C?.wa?.ventas||'+56958597948').replace(/[^0-9]/g,'');
+  const d={nom:$('af_nom').value,tel:$('af_tel').value,auto:$('af_auto').value,fecha:$('af_fecha').value,hora:$('af_hora').value};
+  if(!d.nom||!d.tel||!d.fecha||!d.hora){alert('Completa todos los campos');return}
+  const m=`*Agendar Visita*\n\nVehiculo: ${d.auto}\nFecha: ${d.fecha}\nHora: ${d.hora}\n\nNombre: ${d.nom}\nTelefono: ${d.tel}`;
+  window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(m),'_blank');$('afm').classList.remove('on')}
+
+// WA FLOAT DUAL
+function toggleWA(){$('wam').classList.toggle('on');$('wabb').classList.remove('on')}
+function goWA(type){$('wam').classList.remove('on');let n;if(type==='ventas')n=C?.wa?.ventas||'+56958597948';else if(type==='consig')n=C?.wa?.consig||'+56961259954';else n=C?.wa?.servicios||'+56953969523';window.open('https://wa.me/'+n.replace(/[^0-9]/g,''),'_blank')}
+document.addEventListener('click',e=>{if(!$('waf').contains(e.target))$('wam').classList.remove('on')});
+
+// CAR MODAL
+function oM(id){const c=cars.find(x=>x.id===id);if(!c)return;cc=c;gidx=0;
+  const b=$('mbg');if(c.bd){b.textContent=c.bd;b.style.display='inline-block';if(c.bc)b.style.background=c.bc}else b.style.display='none';
+  $('mbr2').textContent='';$('mnm').textContent=c.br+' '+c.nm;$('mpr').textContent=fmt(c.pr);$('mdx').textContent=c.ds;
+  const gl=c.gl?.length?c.gl:[c.im].filter(Boolean);$('mi').src=gl[0]||'';
+  $('mts').innerHTML=gl.map((g,i)=>`<img class="mt ${i===0?'on':''}" src="${g}" onclick="sT(${i},'${g}')">`).join('');
+  const ic=window._icons||{motor:'🔥',trans:'⚙',km:'🔢',cat:'🚗'};
+  $('msp2').innerHTML=`<div class="ms"><div class="ms-i">${ico(ic.motor)}</div><div><div class="msv">${c.en}</div><div class="msl">Motor</div></div></div><div class="ms"><div class="ms-i">${ico(ic.trans)}</div><div><div class="msv">${c.tr}</div><div class="msl">Transmisión</div></div></div><div class="ms"><div class="ms-i">${ico(ic.km)}</div><div><div class="msv">${fk(c.km)} km</div><div class="msl">Kilómetros</div></div></div><div class="ms"><div class="ms-i">${ico(ic.cat)}</div><div><div class="msv">${c.cb||c.ct.charAt(0).toUpperCase()+c.ct.slice(1)}</div><div class="msl">Combustible</div></div></div>`;
+  $('mhl2').innerHTML=(c.hl||[]).map(h=>`<div class="mh">✓ ${h}</div>`).join('');
+  const wa=(C?.wa?.ventas||C?.empresa?.wa||'+56958597948').replace(/[^0-9]/g,'');const tel='+56222171297';
+  $('mct2').innerHTML=`<a href="https://wa.me/${wa}?text=${encodeURIComponent('Hola, me interesa el '+c.br+' '+c.nm)}" target="_blank" class="br bwa">WhatsApp</a><a href="#" class="br" onclick="openAF('${c.br} ${c.nm}');return false">Agendar</a><a href="tel:${tel}" class="btn-grey">Llamar</a>`;
+  // Video embed
+  const vd=$('mvid');
+  if(c.vid){const yt=extractYT(c.vid);if(yt){vd.innerHTML=`<iframe src="https://www.youtube.com/embed/${yt}" allow="fullscreen" allowfullscreen></iframe>`;vd.style.display='block'}else{vd.style.display='none';vd.innerHTML=''}}else{vd.style.display='none';vd.innerHTML=''}
+  $('cm').classList.add('on');document.body.style.overflow='hidden'}
+function extractYT(url){if(!url)return null;const m=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:null}
+function sT(i,s){gidx=i;$('mi').src=s;const mts=document.querySelectorAll('.mt');mts.forEach((t,j)=>t.classList.toggle('on',j===i));if(mts[i])mts[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
+function xm(){$('cm').classList.remove('on');document.body.style.overflow=''}
+
+// LIGHTBOX
+function olb(i){if(!cc)return;const g=cc.gl?.length?cc.gl:[cc.im];gidx=i||0;$('lbi').src=g[gidx];$('lbct').textContent=(gidx+1)+' / '+g.length;$('lbx').classList.add('on')}
+function xlb(){$('lbx').classList.remove('on')}
+function lbp(){if(!cc)return;const g=cc.gl?.length?cc.gl:[cc.im];gidx=(gidx-1+g.length)%g.length;$('lbi').src=g[gidx];$('lbct').textContent=(gidx+1)+' / '+g.length}
+function lbn2(){if(!cc)return;const g=cc.gl?.length?cc.gl:[cc.im];gidx=(gidx+1)%g.length;$('lbi').src=g[gidx];$('lbct').textContent=(gidx+1)+' / '+g.length}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('lbx').classList.contains('on'))xlb();else if($('cm').classList.contains('on'))xm();else if($('sfm').classList.contains('on'))$('sfm').classList.remove('on');else if($('cfm').classList.contains('on'))$('cfm').classList.remove('on')}
+  if($('lbx').classList.contains('on')){if(e.key==='ArrowLeft')lbp();if(e.key==='ArrowRight')lbn2()}
+  else if($('cm').classList.contains('on')&&cc){const gl=cc.gl?.length?cc.gl:[cc.im];if(e.key==='ArrowLeft'){gidx=(gidx-1+gl.length)%gl.length;sT(gidx,gl[gidx])}if(e.key==='ArrowRight'){gidx=(gidx+1)%gl.length;sT(gidx,gl[gidx])}}});
+
+// Lightbox touch swipe
+(function(){const lb=$('lbx');let sx=0,sy=0,dx=0;
+  lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0},{passive:true});
+  lb.addEventListener('touchmove',e=>{dx=e.touches[0].clientX-sx},{passive:true});
+  lb.addEventListener('touchend',()=>{if(Math.abs(dx)>50){if(dx>0)lbp();else lbn2()}else if(Math.abs(dx)<10){xlb()}dx=0})})();
+
+// Nav scroll
+window.addEventListener('scroll',()=>{$('nv').classList.toggle('sc',window.scrollY>50);closeNav()});
+function toggleNav(){$('ndd').classList.toggle('open');$('nmb').classList.toggle('open')}
+function closeNav(){$('ndd').classList.remove('open');$('nmb').classList.remove('open')}
+// Precise scroll: section top aligns to viewport top (nav overlaps content)
+document.addEventListener('click',function(e){const a=e.target.closest('a[href*="#"]');if(!a)return;const h=a.getAttribute('href');const hash=h.includes('#')?h.split('#').pop():null;if(!hash)return;const el=document.getElementById(hash);if(!el)return;e.preventDefault();closeNav();const y=el.getBoundingClientRect().top+window.pageYOffset;window.scrollTo({top:y,behavior:'smooth'})});
+// Precise scroll navigation — offset for fixed nav
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id==='#')return;const el=document.querySelector(id);if(!el)return;e.preventDefault();const navH=document.querySelector('.nav').offsetHeight+32;window.scrollTo({top:el.offsetTop-navH,behavior:'smooth'});closeNav()})});
+// Social sidebar
+function toggleIG(){$('igp').classList.toggle('on')}
+document.addEventListener('click',e=>{if(!e.target.closest('.ssi-ig'))$('igp')?.classList.remove('on')});
+
+// Thumbnail drag scroll (mouse + touch)
+function initDragScroll(el){if(!el)return;let isDown=false,startX,scrollL;
+  el.addEventListener('mousedown',e=>{isDown=true;el.classList.add('dragging');startX=e.pageX-el.offsetLeft;scrollL=el.scrollLeft;e.preventDefault()});
+  el.addEventListener('mouseleave',()=>{isDown=false;el.classList.remove('dragging')});
+  el.addEventListener('mouseup',()=>{isDown=false;el.classList.remove('dragging')});
+  el.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();const x=e.pageX-el.offsetLeft;el.scrollLeft=scrollL-(x-startX)*1.5});
+  el.addEventListener('touchstart',e=>{startX=e.touches[0].pageX;scrollL=el.scrollLeft},{passive:true});
+  el.addEventListener('touchmove',e=>{const x=e.touches[0].pageX;el.scrollLeft=scrollL-(x-startX)},{passive:true})}
+// Init on modal open
+const _oM=oM;oM=function(id){_oM(id);setTimeout(()=>initDragScroll($('mts')),100)};
+
+// Chat bubble messages — from config or defaults
+(function(){
+  const defaults=['¿Ese es el auto de tus sueños? Puede ser tuyo, escríbenos ahora 👀','¿Te enamoró ese modelo? Está disponible, agenda prueba 🔥','¿Lo viste y te gustó? No esperes, hablemos 🚀','¿Buscas algo así? Tenemos este listo para ti, escríbenos 😏','¿Ese es tu estilo? Hazlo tuyo hoy, contáctanos 💥','¿Quieres vender tu auto? Consígnalo con nosotros 🤝','¿Cansado del papeleo? Déjalo en nuestras manos 💼','¿Quieres vender rápido? Escríbenos 🔑','¿Tu auto no se mueve? Nosotros lo vendemos 💰','¿Se encendió un testigo o algo no anda bien? Evita daños mayores, agenda diagnóstico 🚨','¿Sientes los frenos distintos? Tu seguridad primero, revísalos hoy 🛑','¿El volante no va recto? Alinea hoy y recupera el control 📐','¿No sabes qué tiene tu auto? Te lo decimos claro, agenda diagnóstico 🔍','¿Cuándo fue tu último cambio de aceite? Protege tu motor, hazlo hoy 🛢️'];
+  const msgs=(C?.bubble_msgs?.length)?C.bubble_msgs:defaults;
+  for(let i=msgs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[msgs[i],msgs[j]]=[msgs[j],msgs[i]]}
+  let idx=0;const bb=$('wabb'),pg=$('waping');if(!bb)return;
+  function showBubble(){
+    if($('wam').classList.contains('on'))return;
+    bb.textContent=msgs[idx];bb.classList.add('on');
+    setTimeout(()=>{bb.classList.remove('on')},8000);
+    idx=(idx+1)%msgs.length}
+  setTimeout(showBubble,4000);
+  setInterval(showBubble,12000);
+  bb.style.pointerEvents='auto';bb.style.cursor='pointer';
+  bb.addEventListener('click',()=>{bb.classList.remove('on');if(pg)pg.style.display='none';toggleWA()});
+  // Hide ping after first interaction
+  if($('wab'))$('wab').addEventListener('click',()=>{if(pg)pg.style.display='none'});
+})();
+</script>
+</body>
+</html>
